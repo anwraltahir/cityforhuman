@@ -5,7 +5,7 @@
 
 import { NotFound } from './components/NotFound';
 import React, { useState, useEffect } from 'react';
-import { User, Chapter, Discussion, Article } from './types';
+import { User, Chapter, Discussion, Article, RelatedLink } from './types';
 import { store } from './services/storage';
 import { ToastProvider, useToast } from './components/Toast';
 
@@ -15,7 +15,7 @@ import { HeroSection } from './components/HeroSection';
 import { AboutBookSection } from './components/AboutBookSection';
 import { ChaptersGrid } from './components/ChaptersGrid';
 import { RecentDiscussions } from './components/RecentDiscussions';
-import { ReaderArticlesSection } from './components/ReaderArticlesSection';
+import { RelatedLinksSection } from './components/RelatedLinksSection';
 import { AuthorSection } from './components/AuthorSection';
 import { Footer } from './components/Footer';
 
@@ -70,6 +70,7 @@ function MainApp() {
   const [chapters, setChapters] = useState<Chapter[]>(() => store.getChapters());
   const [discussions, setDiscussions] = useState<Discussion[]>(() => store.getDiscussions());
   const [articles, setArticles] = useState<Article[]>(() => store.getArticles());
+  const [links, setLinks] = useState<RelatedLink[]>(() => store.getLinks());
   const [ready, setReady] = useState(() => store.isReady());
 
   // Views & Routing State
@@ -154,6 +155,7 @@ function MainApp() {
       setChapters(store.getChapters());
       setDiscussions(store.getDiscussions());
       setArticles(store.getArticles());
+      setLinks(store.getLinks());
       setReady(store.isReady());
     };
     const unsub = store.subscribe(syncData);
@@ -288,11 +290,7 @@ function MainApp() {
               onSelectChapter={handleSelectChapter}
             />
 
-            <ReaderArticlesSection
-              articles={articles}
-              onSelectArticle={handleSelectArticle}
-              onOpenSubmitArticle={handleOpenNewArticle}
-            />
+            <RelatedLinksSection links={links} />
 
             <AuthorSection />
           </>
@@ -313,8 +311,8 @@ function MainApp() {
           <NotFound
             title="المقال غير موجود"
             message="لم يتم العثور على هذا المقال، ربما حُذف أو لم يُنشر بعد."
-            backLabel="العودة إلى مقالات القراء"
-            onBack={() => handleNavigateSection('articles')}
+            backLabel="العودة إلى الصفحة الرئيسية"
+            onBack={() => handleNavigateSection('home')}
           />
         )}
 
@@ -351,7 +349,7 @@ function MainApp() {
         {viewMode === 'article_detail' && selectedArticle && (
           <ArticleDetailView
             article={selectedArticle}
-            onBack={() => handleNavigateSection('articles')}
+            onBack={() => handleNavigateSection('home')}
             onOpenShare={handleOpenShare}
           />
         )}

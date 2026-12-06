@@ -91,10 +91,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPrivacy, onOpe
               </li>
               <li>
                 <button
-                  onClick={() => onNavigate('articles')}
+                  onClick={() => onNavigate('links')}
                   className="min-h-[44px] inline-flex items-center hover:text-white transition-colors cursor-pointer"
                 >
-                  مقالات القراء
+                  روابط ذات صلة
                 </button>
               </li>
               <li>

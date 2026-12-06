@@ -10,6 +10,7 @@ import { useToast } from './Toast';
 import { CoverManager } from './CoverManager';
 import { useEscapeClose } from '../hooks/useEscapeClose';
 import { InterestList } from './InterestList';
+import { RelatedLinksManager } from './RelatedLinksManager';
 import { AvailabilityManager } from './AvailabilityManager';
 import {
   X,
@@ -37,6 +38,7 @@ import {
   Menu,
   BellRing,
   ShoppingBag,
+  Link2,
 } from 'lucide-react';
 
 interface AdminDashboardProps {
@@ -55,6 +57,7 @@ type TabType =
   | 'reports'
   | 'settings'
   | 'interest'
+  | 'links'
   | 'availability'
   | 'logs';
 
@@ -387,6 +390,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <BellRing className="w-4 h-4" />
             </button>
             <button
+              onClick={() => setActiveTab('links')}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                activeTab === 'links'
+                  ? 'bg-[#268F0C] text-white shadow-xs'
+                  : 'text-stone-600 hover:bg-[#FAF8F5] hover:text-stone-900'
+              }`}
+            >
+              <span>روابط ذات صلة</span>
+              <Link2 className="w-4 h-4" />
+            </button>
+            <button
               onClick={() => setActiveTab('logs')}
               className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                 activeTab === 'logs'
@@ -433,6 +447,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               {activeTab === 'reports' && 'مركز البلاغات والمشاركات المخالفة'}
               {activeTab === 'settings' && 'إعدادات المنصة والبيانات التعريفية'}
               {activeTab === 'interest' && 'المسجّلون للإعلام عند صدور الكتاب'}
+              {activeTab === 'links' && 'روابط ذات صلة: ما كُتب عن الكتاب'}
               {activeTab === 'availability' && 'أماكن توفر الكتاب: المكتبات والمتاجر الرقمية'}
               {activeTab === 'logs' && 'سجل الرقابة والإجراءات الإدارية'}
             </h1>
@@ -1067,6 +1082,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           {/* TAB 8: AUDIT LOGS */}
           {activeTab === 'interest' && <InterestList />}
+
+          {activeTab === 'links' && <RelatedLinksManager />}
           {activeTab === 'availability' && <AvailabilityManager />}
 
           {activeTab === 'logs' && (

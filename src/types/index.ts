@@ -120,6 +120,18 @@ export interface ModerationAction {
   timestamp: string;
 }
 
+/** External link to something written about the book (press, reviews, interviews). */
+export interface RelatedLink {
+  id: string;
+  title: string;
+  url: string;
+  source: string; // site / publication name shown on the card
+  description?: string;
+  date?: string; // YYYY-MM-DD, publication date of the linked piece
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface SiteSettings {
   bookTitle: string;
   bookSubtitle: string;

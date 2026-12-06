@@ -46,7 +46,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
           className="inline-flex items-center gap-2 text-xs font-bold text-stone-600 hover:text-[#268F0C] mb-6 p-1 cursor-pointer transition-colors"
         >
           <ArrowRight className="w-4 h-4" />
-          <span>العودة إلى مقالات القراء</span>
+          <span>العودة إلى الصفحة الرئيسية</span>
         </button>
 
         {/* Article Container */}

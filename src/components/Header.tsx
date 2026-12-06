@@ -69,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'about', label: 'عن الكتاب' },
     { id: 'chapters', label: 'فصول الكتاب' },
     { id: 'discussions', label: 'النقاشات' },
-    { id: 'articles', label: 'مقالات القراء' },
+    { id: 'links', label: 'روابط ذات صلة' },
     { id: 'author', label: 'عن المؤلف' },
   ];
 

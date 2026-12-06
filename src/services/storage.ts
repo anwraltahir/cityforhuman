@@ -20,6 +20,7 @@ import {
   SiteSettings,
   BookAvailability,
   UserRole,
+  RelatedLink,
 } from '../types';
 import { INITIAL_CHAPTERS, INITIAL_SITE_SETTINGS } from '../data/initialData';
 
@@ -36,7 +37,10 @@ interface ServerState {
   settings: SiteSettings;
   availability?: BookAvailability;
   importedLocal: boolean;
+  links?: RelatedLink[];
 }
+
+export type LinkInput = { title: string; url: string; source?: string; description?: string; date?: string };
 
 /** Result of a server action: `error` holds an Arabic message ready for a toast. */
 export interface ActResult<T = unknown> {
@@ -474,6 +478,23 @@ class DataStore {
       openReports: reports.filter((r) => r.status === 'pending').length,
       totalViews: discussions.reduce((s, d) => s + d.views, 0) + articles.reduce((s, a) => s + a.views, 0),
     };
+  }
+
+  // ------------------------------------------------------------ related links
+  public getLinks(): RelatedLink[] {
+    return [...(this.state.links || [])];
+  }
+
+  public addLink(data: LinkInput) {
+    return this.act<RelatedLink>('addLink', data);
+  }
+
+  public updateLink(id: string, data: LinkInput) {
+    return this.act('updateLink', { id, ...data });
+  }
+
+  public deleteLink(id: string) {
+    return this.act('deleteLink', { id });
   }
 
   // ------------------------------------------------------------ site settings

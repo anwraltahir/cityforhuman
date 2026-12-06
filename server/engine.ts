@@ -15,6 +15,7 @@ import type {
   NotificationItem,
   ReportItem,
   ModerationAction,
+  RelatedLink,
   SiteSettings,
   UserRole,
   BookAvailability,
@@ -42,6 +43,7 @@ export interface DB {
   reports: ReportItem[];
   moderationLog: ModerationAction[];
   settings: SiteSettings;
+  links: RelatedLink[];
   availability?: BookAvailability;
 }
 
@@ -110,7 +112,9 @@ export class Engine {
 
   private load(dataDir: string): DB {
     try {
-      return JSON.parse(fs.readFileSync(this.file, 'utf8'));
+      const db: DB = JSON.parse(fs.readFileSync(this.file, 'utf8'));
+      db.links = db.links || []; // added after the first release
+      return db;
     } catch {
       // First run: seed from the initial data, keeping admin edits already saved in content.json
       const db: DB = {
@@ -134,6 +138,7 @@ export class Engine {
           },
         ],
         settings: structuredClone(INITIAL_SITE_SETTINGS),
+        links: [],
       };
       try {
         const content = JSON.parse(fs.readFileSync(path.join(dataDir, 'content.json'), 'utf8'));
@@ -195,6 +200,7 @@ export class Engine {
       settings: db.settings,
       availability: db.availability || { paper: [], digital: [] },
       importedLocal: db.importedLocal,
+      links: [...db.links].sort((a, b) => (b.date || b.createdAt).localeCompare(a.date || a.createdAt)),
     };
   }
 
@@ -647,6 +653,50 @@ export class Engine {
         if (art.authorId !== me.id && !isPrivileged(me)) throw new ActionError('لا تملك صلاحية حذف هذا المقال', 403);
         this.db.articles = this.db.articles.filter((x) => x.id !== art.id);
         if (art.authorId !== me.id) this.log(me, 'حذف مقال', art.title, 'تم حذف المقال من الإدارة');
+        return true;
+      }
+
+      // ---------- related links (external coverage of the book), managed by the admin team
+      case 'addLink':
+      case 'updateLink': {
+        const mod = this.needMod(actor);
+        const url = String(a.url ?? '').trim();
+        let host = '';
+        try {
+          const u = new URL(url);
+          if (!/^https?:$/.test(u.protocol)) throw new Error();
+          host = u.hostname.replace(/^www\./, '');
+        } catch {
+          throw new ActionError('الرابط غير صالح، يجب أن يبدأ بـ https://');
+        }
+        if (url.length > 1000) throw new ActionError('الرابط أطول من المسموح');
+        const date = String(a.date ?? '').trim();
+        if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new ActionError('التاريخ غير صالح');
+        const fields = {
+          title: str(a.title, 200, 'عنوان الرابط'),
+          url,
+          source: str(a.source, 80, 'اسم المصدر', false) || host,
+          description: str(a.description, 500, 'الوصف', false) || undefined,
+          date: date || undefined,
+        };
+        if (type === 'addLink') {
+          const link: RelatedLink = { id: newId('link'), ...fields, createdAt: now(), updatedAt: now() };
+          this.db.links.unshift(link);
+          this.log(mod, 'إضافة رابط ذي صلة', link.title, link.url);
+          return link;
+        }
+        const link = this.db.links.find((x) => x.id === a.id);
+        if (!link) throw new ActionError('الرابط غير موجود', 404);
+        Object.assign(link, fields, { updatedAt: now() });
+        this.log(mod, 'تعديل رابط ذي صلة', link.title, link.url);
+        return true;
+      }
+      case 'deleteLink': {
+        const mod = this.needMod(actor);
+        const link = this.db.links.find((x) => x.id === a.id);
+        if (!link) throw new ActionError('الرابط غير موجود', 404);
+        this.db.links = this.db.links.filter((x) => x.id !== link.id);
+        this.log(mod, 'حذف رابط ذي صلة', link.title, link.url);
         return true;
       }
 
