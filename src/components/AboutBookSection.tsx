@@ -58,53 +58,28 @@ export const AboutBookSection: React.FC<AboutBookSectionProps> = ({ onExploreCha
               يقدم كتاب <strong className="text-stone-900">«مدن الإنسان»</strong> قراءة نقدية وبصرية عميقة للتحولات الدراماتيكية التي طرأت على مدننا العربية والعالمية منذ مطلع القرن العشرين حين تم تسليم مقاليد التخطيط لحساب حركة المركبات الخاصة على حساب راحة وأمان المشاة.
             </p>
 
-            <p className="text-stone-600 leading-relaxed text-sm sm:text-base">
-              عبر <strong className="text-stone-900 font-bold">10 فصول مترابطة</strong>، يأخذنا الكاتب في رحلة تبدأ من تشريح أخطار الطرق السريعة ومتاهة الزحام الدائم، مروراً بجرائم التخطيط الوظيفي الصارم وتدمير الطبيعة الحضرية، وصولاً إلى استشراف مدن الغد الإنسانية التي تحتفي بالأطفال والمشاة والساحات الخضراء والنقل المستدام.
+            <p className="text-base text-stone-600 leading-relaxed">
+              <strong className="text-stone-900 font-bold">10 فصول مترابطة</strong>، من أخطار الطرق السريعة والزحام إلى مدن الغد الإنسانية.
             </p>
 
-            {/* Core pillars list */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#E8E2D6]">
-                <CheckCircle className="w-5 h-5 text-[#268F0C] shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-sm font-bold text-stone-900">استعادة المقياس الإنساني</h4>
-                  <p className="text-xs text-stone-500 mt-0.5">تصميم الشوارع لسرعة مشي الإنسان (٤ كم/س) وليس سرعة المركبة (٨٠ كم/س).</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#E8E2D6]">
-                <CheckCircle className="w-5 h-5 text-[#268F0C] shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-sm font-bold text-stone-900">تفكيك وهم توسيع الطرق</h4>
-                  <p className="text-xs text-stone-500 mt-0.5">شرح ظاهرة الطلب المستحث ولماذا كل حارة إضافية تجلب المزيد من الزحام.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#E8E2D6]">
-                <CheckCircle className="w-5 h-5 text-[#268F0C] shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-sm font-bold text-stone-900">إحياء الساحات العامة والأرصفة</h4>
-                  <p className="text-xs text-stone-500 mt-0.5">تحويل الأرصفة من مواقف عشوائية إلى شرايين خضراء للتنزه والتلاقي الاجتماعي.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#E8E2D6]">
-                <CheckCircle className="w-5 h-5 text-[#268F0C] shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-sm font-bold text-stone-900">تجارب ونماذج عالمية رائدة</h4>
-                  <p className="text-xs text-stone-500 mt-0.5">استلهام الحلول من تجارب يان جيل، جين جاكوبز، سوبربلوك برشلونة، ومترو المشاة.</p>
-                </div>
-              </div>
-            </div>
+            {/* Core themes: titles only, details live on the chapters page */}
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+              {['استعادة المقياس الإنساني', 'تفكيك وهم توسيع الطرق', 'إحياء الساحات العامة والأرصفة', 'تجارب ونماذج عالمية رائدة'].map((theme) => (
+                <li key={theme} className="flex items-center gap-2.5 text-base font-bold text-stone-900">
+                  <CheckCircle className="w-5 h-5 text-[#268F0C] shrink-0" aria-hidden="true" />
+                  {theme}
+                </li>
+              ))}
+            </ul>
 
             <div className="pt-2">
               <button
                 onClick={onExploreChapters}
-                className="px-6 py-3 bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm rounded-xl transition-all flex items-center gap-2 cursor-pointer shadow-xs"
+                className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-stone-900 hover:bg-stone-800 text-white font-bold text-lg sm:text-xl rounded-2xl transition-all flex items-center justify-center gap-3 cursor-pointer shadow-md whitespace-nowrap"
               >
-                <Layers className="w-4 h-4 text-[#C1E2B9]" />
+                <Layers className="w-6 h-6 text-[#C1E2B9]" aria-hidden="true" />
                 <span>استعراض فصول الكتاب</span>
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-6 h-6" aria-hidden="true" />
               </button>
             </div>
           </div>
